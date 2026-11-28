@@ -1,0 +1,25 @@
+{
+  "name": "Prof. Lucas Leniar — Educação, Computação e Tecnologia",
+  "short_name": "Prof. Lucas Leniar",
+  "description": "Site institucional e portfólio profissional de Lucas Mercer Leniar, professor de Computação, Pensamento Computacional e Robótica Educacional.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#F8F7F3",
+  "theme_color": "#142D4E",
+  "icons": [
+    {
+      "src": "/assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/icons/apple-touch-icon.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

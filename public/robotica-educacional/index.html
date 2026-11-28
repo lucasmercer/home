@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robótica Educacional e Arduino — Prof. Lucas Leniar</title>
+    <meta
+      name="description"
+      content="Robótica Educacional com Arduino, ESP32, sensores, automação e prototipagem na escola: aprendizagem prática, criatividade e resolução de problemas."
+    />
+    <meta name="author" content="Lucas Mercer Leniar" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#142D4E" />
+    <link rel="canonical" href="https://www.lucasleniar.com.br/robotica-educacional/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://www.lucasleniar.com.br/robotica-educacional/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.lucasleniar.com.br/robotica-educacional/" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Prof. Lucas Leniar" />
+    <meta property="og:title" content="Robótica Educacional e Arduino — Prof. Lucas Leniar" />
+    <meta
+      property="og:description"
+      content="Prototipagem com Arduino, ESP32, sensores e automação na escola para estimular criatividade e resolução de problemas."
+    />
+    <meta property="og:url" content="https://www.lucasleniar.com.br/robotica-educacional/" />
+    <meta
+      property="og:image"
+      content="https://www.lucasleniar.com.br/assets/images/og-share-prof-lucas-leniar.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Robótica Educacional com Arduino e ESP32 — Prof. Lucas Leniar"
+    />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Robótica Educacional e Arduino — Prof. Lucas Leniar" />
+    <meta
+      name="twitter:description"
+      content="Arduino, ESP32, sensores, automação e prototipagem aplicados à educação."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.lucasleniar.com.br/assets/images/og-share-prof-lucas-leniar.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Robótica Educacional com Arduino e ESP32 — Prof. Lucas Leniar"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://www.lucasleniar.com.br/robotica-educacional/#article",
+            "url": "https://www.lucasleniar.com.br/robotica-educacional/",
+            "headline": "Robótica Educacional e Arduino — Prof. Lucas Leniar",
+            "description": "Projetos e práticas de Robótica Educacional com Arduino, ESP32, sensores, automação e prototipagem.",
+            "image": "https://www.lucasleniar.com.br/assets/images/robotica-bancada.jpg",
+            "inLanguage": "pt-BR",
+            "dateModified": "2026-11-22",
+            "author": {
+              "@type": "Person",
+              "@id": "https://www.lucasleniar.com.br/#person",
+              "name": "Lucas Mercer Leniar"
+            },
+            "publisher": {
+              "@id": "https://www.lucasleniar.com.br/#person"
+            },
+            "isPartOf": {
+              "@id": "https://www.lucasleniar.com.br/#website"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Início",
+                "item": "https://www.lucasleniar.com.br/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Educação",
+                "item": "https://www.lucasleniar.com.br/educacao/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Robótica Educacional",
+                "item": "https://www.lucasleniar.com.br/robotica-educacional/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body id="topo" data-theme="robotica">
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <g class="brand-mark-top">
+              <path d="M29.7 5.2Q32.0 3.9 34.3 5.2L53.2 16.2Q55.5 17.5 53.2 18.8L34.3 29.8Q32.0 31.1 29.7 29.8L10.8 18.8Q8.5 17.5 10.8 16.2Z" fill="#F59E0B" />
+              <path d="M31.0 13.9Q32.0 13.3 33.0 13.9L38.2 16.9Q39.2 17.5 38.2 18.1L33.0 21.1Q32.0 21.7 31.0 21.1L25.8 18.1Q24.8 17.5 25.8 16.9Z" fill="#FFFBEB" />
+            </g>
+            <path d="M8.5 26.4Q8.5 23.8 10.8 25.1L27.6 34.9Q29.9 36.2 29.9 38.8L29.9 57.4Q29.9 60.0 27.6 58.7L10.8 48.9Q8.5 47.6 8.5 45.0Z" fill="#2563EB" />
+            <path d="M34.1 38.8Q34.1 36.2 36.4 34.9L53.2 25.1Q55.5 23.8 55.5 26.4L55.5 45.0Q55.5 47.6 53.2 48.9L36.4 58.7Q34.1 60.0 34.1 57.4Z" fill="#06B6D4" />
+          </svg>
+          <span>Prof. Lucas Leniar</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Navegação principal">
+          <a href="/sobre/">Sobre</a>
+          <a href="/educacao/" aria-current="page">Educação</a>
+          <a href="/projetos/">Projetos</a>
+          <a href="/tecnologia/">Tecnologia</a>
+          <a href="/scripts/">Scripts</a>
+          <a href="/formacao/">Formação</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn-utfpr header-utfpr" href="/utfpr/" title="Portal Acadêmico UTFPR">
+            <svg class="btn-utfpr-mark" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor" />
+              <rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor" opacity="0.45" />
+              <rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor" opacity="0.7" />
+              <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" />
+            </svg>
+            <span>UTFPR</span>
+          </a>
+          <a class="btn btn-primary btn-sm header-cta" href="/contato/">Contato</a>
+          <button
+            type="button"
+            class="nav-toggle"
+            data-nav-toggle
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Abrir menu de navegação"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 7H20M4 12H20M4 17H20"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-menu" class="mobile-drawer" aria-label="Menu móvel" hidden>
+        <ul class="mobile-nav-list">
+          <li><a href="/">Início</a></li>
+          <li><a href="/sobre/">Sobre</a></li>
+          <li><a href="/educacao/">Educação</a></li>
+          <li><a class="mobile-nav-sub" href="/pensamento-computacional/">Pensamento Computacional</a></li>
+          <li>
+            <a class="mobile-nav-sub" href="/robotica-educacional/" aria-current="page">
+              Robótica Educacional
+            </a>
+          </li>
+          <li><a href="/projetos/">Projetos</a></li>
+          <li><a href="/tecnologia/">Tecnologia</a></li>
+          <li><a href="/scripts/">Scripts Linux</a></li>
+          <li><a href="/formacao/">Formação</a></li>
+          <li><a class="mobile-nav-utfpr" href="/utfpr/">UTFPR · Portal Acadêmico</a></li>
+          <li><a href="/contato/">Contato</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo-principal">
+      <section class="page-hero">
+        <svg class="page-hero-decor" viewBox="0 0 440 280" fill="none" aria-hidden="true" data-parallax="0.06">
+          <path class="svg-flow" d="M118 68H254L296 110H420M162 194H284L328 150H424M296 110V238" stroke="#0E6F84" stroke-opacity="0.3" stroke-width="1.6" />
+          <rect x="272" y="88" width="48" height="44" rx="8" fill="#FFFFFF" stroke="#46B9D1" stroke-width="2" />
+          <circle cx="296" cy="110" r="6" fill="#F59E0B" />
+          <circle cx="254" cy="68" r="4.5" fill="#46B9D1" />
+          <circle cx="284" cy="194" r="4.5" fill="#2868B2" />
+        </svg>
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Caminho de navegação">
+            <ol>
+              <li><a href="/">Início</a></li>
+              <li><a href="/educacao/">Educação</a></li>
+              <li><span aria-current="page">Robótica Educacional</span></li>
+            </ol>
+          </nav>
+          <span class="kicker hero-animate">Hardware Aberto &amp; Simulador</span>
+          <h1 class="hero-animate-title">Robótica Educacional, prototipagem e aprendizagem prática</h1>
+          <p class="lead hero-animate-delay-1">
+            Unindo eletrônica básica, microcontroladores, sensores e programação para transformar a
+            curiosidade dos estudantes em protótipos funcionais e projetos interdisciplinares.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="proposta-robotica-heading">
+        <div class="container">
+          <div class="split-editorial">
+            <div class="prose" data-reveal>
+              <span class="kicker">Mão na massa com rigor conceitual</span>
+              <h2 id="proposta-robotica-heading">Do circuito na bancada à compreensão científica</h2>
+              <p>
+                Na Robótica Educacional, o código deixa a tela e passa a interagir com o mundo
+                físico. Ao ler um sensor de distância, acionar um servo motor ou monitorar
+                temperatura e luminosidade, o estudante vivencia na prática a relação entre causa,
+                lógica e resposta física.
+              </p>
+              <p>
+                O foco pedagógico não está na montagem mecânica de kits fechados, mas na
+                compreensão de princípios abertos: desenhar esquemas, testar hipóteses, identificar
+                falhas de conexão ou de lógica e aprimorar continuamente o protótipo em equipe.
+              </p>
+            </div>
+
+            <figure class="editorial-figure" data-reveal="mask" data-delay="120">
+              <div class="figure-frame">
+                <img
+                  src="/assets/images/robotica-bancada.jpg"
+                  alt="Bancada limpa de robótica educacional com placas Arduino e ESP32, protoboard com sensor ultrassônico, servo motor e caderno com diagrama de ligações"
+                  width="1200"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>
+                Imagem ilustrativa: bancada de experimentação com Arduino, ESP32, protoboard,
+                sensor ultrassônico, micro servo e caderno de esquemas.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Simulador Didático Interativo Multimodo de Robótica -->
+      <section class="section section-cyan" aria-labelledby="simulador-robotica-heading">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="kicker">Laboratório virtual multimodo</span>
+            <h2 id="simulador-robotica-heading">Sensor, lógica e atuação em tempo real</h2>
+            <p class="section-intro">
+              Alterne entre três experimentos reais da escola — desvio ultrassônico, iluminação
+              inteligente por LDR e irrigação de horta por umidade do solo — e manipule o controle
+              deslizante para ver o circuito e o algoritmo reagirem.
+            </p>
+          </div>
+
+          <div class="robotics-sim" data-reveal="scale" data-delay="80">
+            <div class="sim-mode-tabs" role="group" aria-label="Escolher experimento de robótica">
+              <button type="button" class="filter-btn" data-sim-mode="ultrassonico" aria-pressed="true">
+                01. Ultrassônico + Servo
+              </button>
+              <button type="button" class="filter-btn" data-sim-mode="luminosidade" aria-pressed="false">
+                02. Luminosidade (LDR) + LED
+              </button>
+              <button type="button" class="filter-btn" data-sim-mode="umidade" aria-pressed="false">
+                03. Umidade do Solo + Irrigação
+              </button>
+            </div>
+
+            <div class="sim-grid">
+              <div class="sim-canvas">
+                <svg
+                  viewBox="0 0 380 210"
+                  fill="none"
+                  role="img"
+                  aria-label="Diagrama interativo de um sensor medindo uma variável física e acionando um atuador"
+                >
+                  <!-- Placa microcontroladora / Sensor -->
+                  <rect x="20" y="64" width="66" height="82" rx="10" fill="#172B4D" />
+                  <circle cx="53" cy="88" r="10" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2" />
+                  <circle cx="53" cy="122" r="10" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2" />
+                  <text id="sim-sensor-tag" x="53" y="164" text-anchor="middle" fill="#172B4D" font-family="IBM Plex Mono, monospace" font-size="10">HC-SR04</text>
+
+                  <!-- Ondas / sinal animado -->
+                  <path class="sim-wave" d="M98 86C106 96 106 114 98 124" stroke="#0EA5E9" stroke-width="2.2" stroke-linecap="round" />
+                  <path class="sim-wave sim-wave-2" d="M112 76C124 92 124 118 112 134" stroke="#1769AA" stroke-width="1.8" stroke-linecap="round" />
+
+                  <!-- Linha de referência -->
+                  <line x1="88" y1="105" x2="340" y2="105" stroke="#CBD5E1" stroke-dasharray="4 4" stroke-width="1.4" />
+
+                  <!-- Variável / Obstáculo móvel -->
+                  <g id="sim-obstacle" transform="translate(195, 0)">
+                    <rect x="0" y="62" width="24" height="86" rx="6" fill="#1769AA" />
+                    <text id="sim-object-tag" x="12" y="166" text-anchor="middle" fill="#5B6B82" font-family="IBM Plex Mono, monospace" font-size="9.5">Objeto</text>
+                  </g>
+
+                  <!-- Indicador LED + Atuador -->
+                  <g transform="translate(20, 14)">
+                    <circle id="sim-led-indicator" cx="12" cy="12" r="7" fill="#CBD5E1" stroke="#172B4D" stroke-width="1.4" />
+                    <text x="26" y="16" fill="#172B4D" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Sinalizador ativo</text>
+                  </g>
+
+                  <g transform="translate(232, 8)">
+                    <rect x="0" y="4" width="36" height="28" rx="6" fill="#FFFFFF" stroke="#172B4D" stroke-width="1.5" />
+                    <g id="sim-servo-arm">
+                      <line x1="18" y1="18" x2="18" y2="3" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round" />
+                      <circle cx="18" cy="18" r="4" fill="#172B4D" />
+                    </g>
+                    <text id="sim-actuator-tag" x="46" y="22" fill="#172B4D" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600">Servo motor</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="sim-controls">
+                <div class="sim-slider-wrap">
+                  <label for="sim-distance">
+                    <span id="sim-slider-caption">Distância simulada do obstáculo</span>
+                    <span id="sim-distance-value" class="sim-value tabular">45 cm</span>
+                  </label>
+                  <input
+                    id="sim-distance"
+                    class="sim-range"
+                    type="range"
+                    min="5"
+                    max="120"
+                    value="45"
+                    step="1"
+                  />
+                </div>
+
+                <pre class="sim-code" aria-label="Pseudocódigo didático de decisão condicional"><code><span id="sim-line-read" class="sim-code-line">distancia = lerSensorUltrassonico()</span><span id="sim-line-if" class="sim-code-line">SE distancia &lt;= 30 cm ENTAO girarServo(90°)</span><span id="sim-line-else" class="sim-code-line is-active">SENAO manterServo(0°)</span></code></pre>
+
+                <dl class="sim-readout">
+                  <div>
+                    <dt>Leitura do sensor</dt>
+                    <dd id="sim-state-text">Caminho livre (&gt; 30 cm)</dd>
+                  </div>
+                  <div>
+                    <dt>Estado do atuador</dt>
+                    <dd id="sim-servo-text">0° (posição inicial)</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="plataformas-heading">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="kicker">Plataformas e componentes</span>
+            <h2 id="plataformas-heading">Tecnologias exploradas na prototipagem escolar</h2>
+            <p class="section-intro">
+              Preferência por hardware aberto, documentação transparente e soluções de baixo custo
+              que ampliam o acesso de escolas e estudantes.
+            </p>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card" data-reveal data-delay="0">
+              <span class="area-index tabular">01</span>
+              <h3>Arduino e eletrônica introdutória</h3>
+              <p>
+                Porta de entrada acessível para compreender entradas e saídas digitais e analógicas,
+                leitura de botões, LEDs, protoboards e lógica de controle em C/C++ ou programação
+                em blocos.
+              </p>
+            </article>
+
+            <article class="pillar-card" data-reveal data-delay="70">
+              <span class="area-index tabular">02</span>
+              <h3>ESP32 e conectividade (IoT)</h3>
+              <p>
+                Introdução a projetos conectados via Wi-Fi e Bluetooth, permitindo coleta de dados
+                ambientais, automação simples e integração entre hardware e páginas web.
+              </p>
+            </article>
+
+            <article class="pillar-card" data-reveal data-delay="0">
+              <span class="area-index tabular">03</span>
+              <h3>Sensores e atuadores</h3>
+              <p>
+                Experimentação com sensores ultrassônicos, infravermelhos, de temperatura, umidade
+                e luminosidade associados a motores, relés, displays e sinalizadores sonoros.
+              </p>
+            </article>
+
+            <article class="pillar-card" data-reveal data-delay="70">
+              <span class="area-index tabular">04</span>
+              <h3>Automação e prototipagem criativa</h3>
+              <p>
+                Construção de modelos funcionais combinando eletrônica com materiais acessíveis e
+                reaproveitáveis para resolver problemas cotidianos da escola e da comunidade.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-ivory" aria-labelledby="interdisciplinaridade-heading">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <span class="kicker">Valor pedagógico</span>
+            <h2 id="interdisciplinaridade-heading">Competências mobilizadas em cada projeto</h2>
+          </div>
+
+          <ul class="editorial-list" data-reveal data-delay="80">
+            <li class="editorial-list-item">
+              <div class="editorial-list-label">Resolução de problemas</div>
+              <div class="editorial-list-body">
+                <h3>Diagnóstico de falhas e depuração</h3>
+                <p>
+                  Quando um protótipo não se comporta como esperado, o estudante aprende a isolar
+                  variáveis — verificando alimentação, conexões, sensores e algoritmo — com método e
+                  paciência.
+                </p>
+              </div>
+            </li>
+            <li class="editorial-list-item">
+              <div class="editorial-list-label">Interdisciplinaridade</div>
+              <div class="editorial-list-body">
+                <h3>Diálogo com Física, Matemática e Ciências</h3>
+                <p>
+                  Grandezas elétricas, medidas de distância e tempo, proporcionalidade, análise de
+                  gráficos e monitoramento ambiental tornam-se tangíveis durante os experimentos.
+                </p>
+              </div>
+            </li>
+            <li class="editorial-list-item">
+              <div class="editorial-list-label">Colaboração e autoria</div>
+              <div class="editorial-list-body">
+                <h3>Trabalho em equipe e documentação técnica</h3>
+                <p>
+                  Divisão de papéis entre montagem, programação, testes e registro escrito,
+                  cultivando comunicação clara e responsabilidade compartilhada.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href="/">
+              <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <g class="brand-mark-top">
+                  <path d="M29.7 5.2Q32.0 3.9 34.3 5.2L53.2 16.2Q55.5 17.5 53.2 18.8L34.3 29.8Q32.0 31.1 29.7 29.8L10.8 18.8Q8.5 17.5 10.8 16.2Z" fill="#F59E0B" />
+                  <path d="M31.0 13.9Q32.0 13.3 33.0 13.9L38.2 16.9Q39.2 17.5 38.2 18.1L33.0 21.1Q32.0 21.7 31.0 21.1L25.8 18.1Q24.8 17.5 25.8 16.9Z" fill="#FFFBEB" />
+                </g>
+                <path d="M8.5 26.4Q8.5 23.8 10.8 25.1L27.6 34.9Q29.9 36.2 29.9 38.8L29.9 57.4Q29.9 60.0 27.6 58.7L10.8 48.9Q8.5 47.6 8.5 45.0Z" fill="#2563EB" />
+                <path d="M34.1 38.8Q34.1 36.2 36.4 34.9L53.2 25.1Q55.5 23.8 55.5 26.4L55.5 45.0Q55.5 47.6 53.2 48.9L36.4 58.7Q34.1 60.0 34.1 57.4Z" fill="#06B6D4" />
+              </svg>
+              <span>Prof. Lucas Leniar</span>
+            </a>
+            <p class="footer-brand-desc">
+              Lucas Mercer Leniar — Professor de Computação, Pensamento Computacional e Robótica
+              Educacional. Reserva, Paraná, Brasil.
+            </p>
+          </div>
+          <div>
+            <h2 class="footer-heading">Navegação</h2>
+            <ul class="footer-links">
+              <li><a href="/">Início</a></li>
+              <li><a href="/sobre/">Sobre</a></li>
+              <li><a href="/projetos/">Projetos</a></li>
+              <li><a href="/formacao/">Formação</a></li>
+              <li><a href="/utfpr/">UTFPR</a></li>
+              <li><a href="/contato/">Contato</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer-heading">Áreas de Atuação</h2>
+            <ul class="footer-links">
+              <li><a href="/educacao/">Educação Digital</a></li>
+              <li><a href="/pensamento-computacional/">Pensamento Computacional</a></li>
+              <li><a href="/robotica-educacional/">Robótica Educacional</a></li>
+              <li><a href="/tecnologia/">Tecnologia e Sistemas</a></li>
+              <li><a href="/scripts/">Scripts Linux</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="footer-heading">Canais e Recursos</h2>
+            <ul class="footer-links">
+              <li><a href="mailto:lucasleniar@gmail.com">lucasleniar@gmail.com</a></li>
+              <li><a href="/contato/">Redes profissionais</a></li>
+              <li><a href="/sitemap.xml">Mapa do site (XML)</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 Lucas Mercer Leniar. Todos os direitos reservados.</p>
+          <a class="footer-top-link" href="#topo">Voltar ao topo ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

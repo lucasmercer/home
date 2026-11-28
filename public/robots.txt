@@ -1,0 +1,38 @@
+# ==============================================================================
+# robots.txt — Prof. Lucas Leniar (https://www.lucasleniar.com.br/)
+# Padrão RFC 9309 (Robots Exclusion Protocol)
+# ==============================================================================
+
+# Regra global para todos os rastreadores
+User-agent: *
+Allow: /
+Allow: /assets/css/
+Allow: /assets/js/
+Allow: /assets/images/
+Allow: /assets/icons/
+
+# Impede indexação direta de arquivos Bash (.sh), páginas de erro e pastas internas
+# Nota: /scripts/ permanece acessível ao rastreamento para que a meta tag
+# <meta name="robots" content="noindex, nofollow"> seja respeitada pelos buscadores.
+Disallow: /scripts/*.sh
+Disallow: /404.html
+Disallow: /.github/
+Disallow: /.aistudio/
+
+# Diretivas explícitas para os principais mecanismos de busca
+User-agent: Googlebot
+Allow: /
+Disallow: /scripts/*.sh
+Disallow: /404.html
+
+User-agent: Googlebot-Image
+Allow: /assets/images/
+Allow: /assets/icons/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /scripts/*.sh
+Disallow: /404.html
+
+# Mapa XML oficial do site
+Sitemap: https://www.lucasleniar.com.br/sitemap.xml
