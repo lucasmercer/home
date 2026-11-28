@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Logo Professor Lucas Leniar">
+  <style>
+    .ll-outer { fill: #0B2246; }
+    @media (prefers-color-scheme: dark) {
+      .ll-outer { fill: #FFFFFF; }
+    }
+  </style>
+  <g transform="translate(0.96 -5.43) scale(0.6087)">
+    <!-- L externo inclinado (Azul Marinho / Branco em modo escuro) + bloco terminal -->
+    <path class="ll-outer" d="M40 22H53L22 92H66L62 101H5L40 22Z"/>
+    <path class="ll-outer" d="M74 92H89L85 101H70L74 92Z"/>
+    <!-- Circuito L interno (Azul Elétrico) -->
+    <path d="M60 22H76L72 31H66L63 38H53L60 22Z" fill="#1482F6"/>
+    <path d="M42 65H50L45.5 76.5H63L70.5 82.5H79L78 85H34L42 65Z" fill="#1482F6"/>
+    <!-- Circuito superior e trilha com nó circular PCB (Ciano Digital) -->
+    <path d="M77 22H87L80 38H70L77 22Z" fill="#1AD8F2"/>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M59 60H65V70.5L67 72.5H95.5C96.2 74.8 96 77.6 94.8 81.2C93.4 85.4 90.6 88.2 87 88.5H76L77.5 85.2H82.2C85.7 85.2 88.4 82.6 88.4 79.4C88.4 76.3 85.7 73.8 82.2 73.8C78.8 73.8 76.1 76.3 76.1 79.4C76.1 80.1 76.2 80.7 76.4 81.2H71.2L66.8 77.2H54V72.5H59V60Z" fill="#1AD8F2"/>
+  </g>
+</svg>

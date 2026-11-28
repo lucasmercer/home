@@ -1,0 +1,8 @@
+{
+  "name": "Prof. Lucas Leniar — Educação, Computação e Tecnologia",
+  "description": "Site institucional e portfólio profissional de Lucas Mercer Leniar, professor de Computação, Pensamento Computacional e Robótica Educacional em Reserva, Paraná.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
