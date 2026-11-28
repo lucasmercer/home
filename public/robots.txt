@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# Sitemap Oficial
-Sitemap: https://lucasleniar.com.br/sitemap.xml
