@@ -2644,6 +2644,62 @@
 
     var SCRIPT_LIST = [
       {
+        id: "script",
+        name: "script.sh",
+        recommended: true,
+        recommendedTag: "Use este script",
+        recommendedNote:
+          "Use este script como opção principal: ele abre um menu interativo completo no terminal para rodar wallpaper.sh, update.sh, ponto.sh ou todos em sequência com um único comando.",
+        linesLabel: "75 linhas",
+        shortSummary: "Menu interativo centralizado para instalar todos os scripts do laboratório",
+        shortMeta: "Linux Mint · Tudo-em-um · Requer sudo",
+        url: "/mint/script.sh",
+        meta: ["Bash", "Recomendado", "Menu interativo", "Requer sudo"],
+        subtitle: "Instalador centralizado com menu interativo (tudo-em-um)",
+        desc: "Funciona como o painel principal das estações Linux Mint: exibe um menu interativo no terminal para escolher entre wallpaper.sh, update.sh, ponto.sh ou executar todos em sequência automaticamente, com detecção nativa de wget e curl.",
+        cmds: {
+          wget: "wget -qO- " + SITE_ORIGIN + "/mint/script.sh | sudo bash",
+          audit: "wget -qO script.sh " + SITE_ORIGIN + "/mint/script.sh && less script.sh && sudo bash script.sh",
+          curl: "curl -sSL " + SITE_ORIGIN + "/mint/script.sh | sudo bash"
+        },
+        steps: [
+          {
+            title: "Abertura do menu interativo no terminal",
+            body: "Limpa a tela e exibe o painel colorido <code>INSTALAÇÃO DE SCRIPTS</code> com opções numeradas de <code>[1]</code> a <code>[4]</code> e <code>[0]</code> para sair."
+          },
+          {
+            title: "Leitura interativa mesmo via pipe",
+            body: "Lê a opção digitada diretamente de <code>/dev/tty</code>, garantindo funcionamento perfeito ao rodar via <code>wget -qO- ... | sudo bash</code>."
+          },
+          {
+            title: "Execução individual ou em sequência",
+            body: "Permite rodar separadamente <code>wallpaper.sh</code> (1), <code>update.sh</code> (2) ou <code>ponto.sh</code> (3), ou escolher a opção <code>[4]</code> para executar todos na ordem certa."
+          },
+          {
+            title: "Fallback automático entre wget e curl",
+            body: "Usa <code>wget -qO- ... | sudo bash</code> por padrão, alterna automaticamente para <code>curl -sSL</code> se necessário e aguarda <code>[ENTER]</code> antes de retornar ao menu."
+          }
+        ],
+        specs: [
+          { label: "Arquivo", value: "/mint/script.sh", mono: true },
+          { label: "Função", value: "Menu instalador (tudo-em-um)", mono: false },
+          { label: "Privilégios", value: "Root / sudo", mono: false },
+          { label: "Tamanho", value: "75 linhas · 2,2 KB", mono: true }
+        ],
+        output:
+          "==========================================\n" +
+          "          INSTALAÇÃO DE SCRIPTS           \n" +
+          "==========================================\n\n" +
+          "  [1] Executar wallpaper.sh\n" +
+          "  [2] Executar update.sh\n" +
+          "  [3] Executar ponto.sh\n" +
+          "  [4] Executar TODOS em sequência\n\n" +
+          "  [0] Sair\n\n" +
+          "==========================================\n" +
+          "Escolha uma opção: 4\n\n" +
+          ">>> Baixando e executando wallpaper.sh..."
+      },
+      {
         id: "wallpaper",
         name: "wallpaper.sh",
         linesLabel: "134 linhas",
@@ -2790,7 +2846,7 @@
       SCRIPT_CATALOG[item.id] = item;
     });
 
-    var activeScriptId = "wallpaper";
+    var activeScriptId = "script";
     var activeCmdMode = "wget";
     var activeStageTab = "steps";
     var activeFilter = "";
@@ -2821,6 +2877,7 @@
     var stageName = scriptsApp.querySelector("[data-stage-name]");
     var stageSubtitle = scriptsApp.querySelector("[data-stage-subtitle]");
     var stageDesc = scriptsApp.querySelector("[data-stage-desc]");
+    var stageRecommended = scriptsApp.querySelector("[data-stage-recommended]");
     var stageDownload = scriptsApp.querySelector("[data-stage-download]");
     var stageSteps = scriptsApp.querySelector("[data-stage-steps]");
     var stageSpecs = scriptsApp.querySelector("[data-stage-specs]");
@@ -2942,6 +2999,10 @@
       if (stageName) stageName.textContent = "";
       if (stageSubtitle) stageSubtitle.textContent = "";
       if (stageDesc) stageDesc.textContent = "";
+      if (stageRecommended) {
+        stageRecommended.innerHTML = "";
+        stageRecommended.hidden = true;
+      }
       if (runnerCode) runnerCode.textContent = "";
       if (stageSteps) stageSteps.innerHTML = "";
       if (stageSpecs) stageSpecs.innerHTML = "";
@@ -2992,14 +3053,26 @@
       scriptListEl.innerHTML = visible
         .map(function (item) {
           var isActive = item.id === activeScriptId;
+          var recPointer = item.recommended
+            ? '<span class="script-rec-pointer">' +
+              '<svg class="script-rec-arrow" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+              '<path d="M3 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />' +
+              "</svg>" +
+              "<span>" +
+              escapeHtml(item.recommendedTag || "Use este script") +
+              "</span>" +
+              "</span>"
+            : "";
           return (
             '<button type="button" class="script-nav-item' +
+            (item.recommended ? " script-nav-item--recommended" : "") +
             (isActive ? " is-active" : "") +
             '" role="tab" aria-selected="' +
             (isActive ? "true" : "false") +
             '" data-select-script="' +
             escapeHtml(item.id) +
             '">' +
+            recPointer +
             '<span class="script-nav-top">' +
             '<span class="script-nav-name">' +
             escapeHtml(item.name) +
@@ -3070,6 +3143,26 @@
       if (stageName) stageName.textContent = script.name;
       if (stageSubtitle) stageSubtitle.textContent = script.subtitle;
       if (stageDesc) stageDesc.textContent = script.desc;
+      if (stageRecommended) {
+        if (script.recommended && script.recommendedNote) {
+          stageRecommended.hidden = false;
+          stageRecommended.innerHTML =
+            '<span class="stage-rec-arrow-wrap" aria-hidden="true">' +
+            '<svg class="stage-rec-arrow" width="22" height="22" viewBox="0 0 24 24" fill="none">' +
+            '<path d="M4 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />' +
+            "</svg>" +
+            "</span>" +
+            '<div class="stage-rec-copy">' +
+            "<strong>Recomendado — use este script!</strong>" +
+            "<p>" +
+            escapeHtml(script.recommendedNote) +
+            "</p>" +
+            "</div>";
+        } else {
+          stageRecommended.hidden = true;
+          stageRecommended.innerHTML = "";
+        }
+      }
       if (stageDownload) stageDownload.setAttribute("href", script.url);
 
       if (runnerCode) {
