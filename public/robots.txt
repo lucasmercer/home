@@ -15,6 +15,7 @@ Allow: /assets/icons/
 # Nota: /scripts/ permanece acessível ao rastreamento para que a meta tag
 # <meta name="robots" content="noindex, nofollow"> seja respeitada pelos buscadores.
 Disallow: /scripts/*.sh
+Disallow: /mint/*.sh
 Disallow: /404.html
 Disallow: /.github/
 Disallow: /.aistudio/
@@ -23,6 +24,7 @@ Disallow: /.aistudio/
 User-agent: Googlebot
 Allow: /
 Disallow: /scripts/*.sh
+Disallow: /mint/*.sh
 Disallow: /404.html
 
 User-agent: Googlebot-Image
@@ -32,6 +34,7 @@ Allow: /assets/icons/
 User-agent: Bingbot
 Allow: /
 Disallow: /scripts/*.sh
+Disallow: /mint/*.sh
 Disallow: /404.html
 
 # Mapa XML oficial do site
