@@ -2640,117 +2640,112 @@
   if (scriptsApp) {
     var SCRIPTS_AUTH_KEY = "lucasleniar_scripts_auth";
     var SCRIPTS_PASS = "lucas123";
-    var BASE_RAW_URL = "https://www.lucasleniar.com.br/scripts/";
+    var SITE_ORIGIN = "https://www.lucasleniar.com.br";
 
     var SCRIPT_LIST = [
       {
-        id: "civico",
-        name: "civico.sh",
-        linesLabel: "46 linhas",
-        shortSummary: "Configuração de estações Debian/Ubuntu e pacotes de aula",
-        shortMeta: "Debian · Ubuntu · Requer sudo",
-        url: "/scripts/civico.sh",
-        meta: ["Bash", "v2.4", "Debian / Ubuntu / Linux Mint", "Requer sudo"],
-        subtitle: "Configuração e otimização para estações do Colégio Cívico Militar",
-        desc: "Atualiza repositórios APT, instala o conjunto pedagógico de utilitários e compiladores, sincroniza o relógio NTP para America/Sao_Paulo e prepara o diretório de projetos dos estudantes.",
-        cmds: {
-          curl: "curl -sSL " + BASE_RAW_URL + "civico.sh | sudo bash",
-          audit: "curl -fsSLO " + BASE_RAW_URL + "civico.sh && less civico.sh && sudo bash civico.sh",
-          wget: "wget -qO- " + BASE_RAW_URL + "civico.sh | sudo bash"
-        },
-        steps: [
-          {
-            title: "Verificação de privilégios root",
-            body: "Valida <code>$EUID -eq 0</code> e interrompe com segurança caso o script não seja iniciado com <code>sudo</code>."
-          },
-          {
-            title: "Atualização dos repositórios APT",
-            body: "Executa <code>apt-get update -y &amp;&amp; apt-get upgrade -y</code> para garantir pacotes atualizados."
-          },
-          {
-            title: "Instalação dos pacotes pedagógicos",
-            body: "Instala <code>curl</code>, <code>wget</code>, <code>git</code>, <code>build-essential</code>, <code>python3</code>, <code>python3-pip</code>, <code>vlc</code>, <code>gimp</code>, <code>htop</code> e <code>net-tools</code>."
-          },
-          {
-            title: "Fuso horário e sincronização NTP",
-            body: "Configura o fuso <code>America/Sao_Paulo</code> via <code>timedatectl</code> e reinicia <code>systemd-timesyncd</code>."
-          },
-          {
-            title: "Estrutura de pastas para aulas",
-            body: "Cria <code>/home/aluno/Documentos/Projetos</code> com permissões ajustadas ao usuário <code>aluno</code>."
-          }
-        ],
-        specs: [
-          { label: "Arquivo", value: "/scripts/civico.sh", mono: true },
-          { label: "Privilégios", value: "Root / sudo", mono: false },
-          { label: "Modo seguro", value: "set -e", mono: true },
-          { label: "Tamanho", value: "46 linhas · 1,4 KB", mono: true }
-        ],
-        output:
-          "[+] Iniciando configuração do ambiente Cívico-Militar...\n" +
-          "[-] Atualizando lista de pacotes apt...\n" +
-          "[-] Instalando navegadores, compiladores e editores...\n" +
-          "[-] Ajustando timezone para America/Sao_Paulo...\n" +
-          "[✓] Configuração do civico.sh concluída com sucesso!"
-      },
-      {
         id: "wallpaper",
         name: "wallpaper.sh",
-        linesLabel: "48 linhas",
-        shortSummary: "Papel de parede institucional automático por interface gráfica",
-        shortMeta: "GNOME · XFCE · Cinnamon",
-        url: "/scripts/wallpaper.sh",
-        meta: ["Bash", "Customização", "GNOME / XFCE / Cinnamon / MATE", "Usa sudo para salvar"],
-        subtitle: "Padronização automática de papel de parede institucional",
-        desc: "Baixa o papel de parede oficial para /usr/share/backgrounds/ e detecta automaticamente a interface gráfica em execução para aplicar o plano de fundo de imediato.",
+        linesLabel: "134 linhas",
+        shortSummary: "Instalador global de wallpaper com verificação automática (10h)",
+        shortMeta: "Linux Mint · systemd · Requer sudo",
+        url: "/mint/wallpaper.sh",
+        meta: ["Bash", "Linux Mint", "systemd timer (10h)", "Requer sudo"],
+        subtitle: "Instalador global de wallpaper com atualização automática",
+        desc: "Instala o verificador /usr/local/bin/lucas-wallpaper-check.sh e configura serviço e timer no systemd para checar version.txt e atualizar o papel de parede a cada 10 horas.",
         cmds: {
-          curl: "curl -sSL " + BASE_RAW_URL + "wallpaper.sh | bash",
-          audit: "curl -fsSLO " + BASE_RAW_URL + "wallpaper.sh && less wallpaper.sh && bash wallpaper.sh",
-          wget: "wget -qO- " + BASE_RAW_URL + "wallpaper.sh | bash"
+          wget: "wget -qO- " + SITE_ORIGIN + "/mint/wallpaper.sh | sudo bash",
+          audit: "wget -qO wallpaper.sh " + SITE_ORIGIN + "/mint/wallpaper.sh && less wallpaper.sh && sudo bash wallpaper.sh",
+          curl: "curl -sSL " + SITE_ORIGIN + "/mint/wallpaper.sh | sudo bash"
         },
         steps: [
           {
-            title: "Download da imagem institucional",
-            body: "Usa <code>curl</code> (ou <code>wget</code> como alternativa) para salvar o plano de fundo em <code>/usr/share/backgrounds/lucasleniar-wallpaper.jpg</code>."
+            title: "Validação de privilégios root",
+            body: "Confere <code>$EUID -eq 0</code> e interrompe imediatamente caso o instalador não seja executado com <code>sudo</code>."
           },
           {
-            title: "Detecção automática da interface gráfica",
-            body: "Lê a variável de sessão <code>$XDG_CURRENT_DESKTOP</code> para identificar o ambiente em uso."
+            title: "Preparação de diretórios e controle de versão",
+            body: "Cria <code>/var/local/lucas-wallpaper</code>, inicializa <code>version.txt</code> e prepara o log em <code>/var/log/lucas-wallpaper.log</code>."
           },
           {
-            title: "Aplicação em GNOME / Unity",
-            body: "Define <code>picture-uri</code>, <code>picture-uri-dark</code> e <code>picture-options 'zoom'</code> via <code>gsettings</code>."
+            title: "Instalação do verificador automático",
+            body: "Grava <code>/usr/local/bin/lucas-wallpaper-check.sh</code> para comparar a versão remota em <code>/mint/version.txt</code> e aplicar novas atualizações."
           },
           {
-            title: "Aplicação em XFCE4 e Cinnamon",
-            body: "Atualiza todas as propriedades <code>last-image</code> com <code>xfconf-query</code> ou aplica em <code>org.cinnamon.desktop.background</code>."
+            title: "Criação e ativação do serviço systemd",
+            body: "Configura <code>lucas-wallpaper.service</code> e <code>lucas-wallpaper.timer</code> com checagem automática 5 minutos após o boot e a cada 10 horas."
           }
         ],
         specs: [
-          { label: "Arquivo", value: "/scripts/wallpaper.sh", mono: true },
-          { label: "Destino", value: "/usr/share/backgrounds/", mono: true },
-          { label: "Ambientes", value: "GNOME, XFCE, Cinnamon", mono: false },
-          { label: "Tamanho", value: "48 linhas · 1,8 KB", mono: true }
+          { label: "Arquivo", value: "/mint/wallpaper.sh", mono: true },
+          { label: "Privilégios", value: "Root / sudo", mono: false },
+          { label: "Agendamento", value: "systemd · 10 em 10h", mono: true },
+          { label: "Tamanho", value: "134 linhas · 4,3 KB", mono: true }
         ],
         output:
-          "[+] Baixando papel de parede institucional...\n" +
-          "[-] Detectando ambiente gráfico (ubuntu:gnome) e aplicando...\n" +
-          "[✓] Papel de parede configurado com sucesso!"
+          "▶ Iniciando instalação do sistema de wallpaper...\n" +
+          "-------------------------------------------------------\n" +
+          "✅ INSTALAÇÃO CONCLUÍDA COM SUCESSO\n" +
+          "⏱️ Verificação automática a cada 10 horas\n" +
+          "📝 Log: /var/log/lucas-wallpaper.log\n" +
+          "-------------------------------------------------------"
+      },
+      {
+        id: "update",
+        name: "update.sh",
+        linesLabel: "56 linhas",
+        shortSummary: "Atualização silenciosa do Linux Mint via APT e crontab",
+        shortMeta: "Linux Mint · APT · Requer sudo",
+        url: "/mint/update.sh",
+        meta: ["Bash", "Linux Mint", "APT silencioso + Cron", "Requer sudo"],
+        subtitle: "Automação de atualizações APT e sincronização de wallpaper",
+        desc: "Instala /usr/local/bin/auto-update-mint.sh, agenda verificação de hora em hora no crontab do root comparando /mint/apt-version.txt e executa apt-get update, upgrade, autoremove e wallpaper.sh automaticamente.",
+        cmds: {
+          wget: "wget -qO- " + SITE_ORIGIN + "/mint/update.sh | sudo bash",
+          audit: "wget -qO update.sh " + SITE_ORIGIN + "/mint/update.sh && less update.sh && sudo bash update.sh",
+          curl: "curl -sSL " + SITE_ORIGIN + "/mint/update.sh | sudo bash"
+        },
+        steps: [
+          {
+            title: "Validação de privilégios administrativos",
+            body: "Verifica <code>$EUID -eq 0</code> e garante execução segura como administrador via <code>sudo</code>."
+          },
+          {
+            title: "Criação do script de atualização silenciosa",
+            body: "Instala <code>/usr/local/bin/auto-update-mint.sh</code> com <code>DEBIAN_FRONTEND=noninteractive</code> para atualizar pacotes sem interromper o uso."
+          },
+          {
+            title: "Checagem remota por data (apt-version.txt)",
+            body: "Consulta <code>/mint/apt-version.txt</code> e só executa <code>apt-get update/upgrade/autoremove</code> + <code>wallpaper.sh</code> quando há nova data publicada."
+          },
+          {
+            title: "Agendamento no crontab do root",
+            body: "Registra execução de hora em hora (<code>0 * * * *</code>) com saída em <code>/var/log/auto-update-mint.log</code> e roda a primeira verificação na hora."
+          }
+        ],
+        specs: [
+          { label: "Arquivo", value: "/mint/update.sh", mono: true },
+          { label: "Privilégios", value: "Root / sudo", mono: false },
+          { label: "Agendamento", value: "crontab · 0 * * * *", mono: true },
+          { label: "Tamanho", value: "56 linhas · 1,7 KB", mono: true }
+        ],
+        output:
+          "Instalação concluída: Permissões aplicadas e automação agendada."
       },
       {
         id: "ponto",
         name: "ponto.sh",
         linesLabel: "28 linhas",
         shortSummary: "Registro de ponto e log de presença com timestamp e IP",
-        shortMeta: "Usuário local · Auditoria",
+        shortMeta: "Laboratório · Auditoria · Requer sudo",
         url: "/scripts/ponto.sh",
-        meta: ["Bash", "Utilitário", "Usuário local (sem sudo)", "Auditoria de laboratório"],
+        meta: ["Bash", "Utilitário", "Auditoria de laboratório", "Execução via sudo bash"],
         subtitle: "Registro e auditoria de presença em laboratório",
         desc: "Coleta data/hora em formato ISO, usuário ativo, hostname da estação e endereço IP local, gravando um log incremental em $HOME/.registro_ponto.log.",
         cmds: {
-          curl: "curl -sSL " + BASE_RAW_URL + "ponto.sh | bash",
-          audit: "curl -fsSLO " + BASE_RAW_URL + "ponto.sh && less ponto.sh && bash ponto.sh",
-          wget: "wget -qO- " + BASE_RAW_URL + "ponto.sh | bash"
+          wget: "wget -qO- " + SITE_ORIGIN + "/scripts/ponto.sh | sudo bash",
+          audit: "wget -qO ponto.sh " + SITE_ORIGIN + "/scripts/ponto.sh && less ponto.sh && sudo bash ponto.sh",
+          curl: "curl -sSL " + SITE_ORIGIN + "/scripts/ponto.sh | sudo bash"
         },
         steps: [
           {
@@ -2773,7 +2768,7 @@
         specs: [
           { label: "Arquivo", value: "/scripts/ponto.sh", mono: true },
           { label: "Log local", value: "$HOME/.registro_ponto.log", mono: true },
-          { label: "Privilégios", value: "Usuário comum", mono: false },
+          { label: "Execução", value: "wget -qO- ... | sudo bash", mono: true },
           { label: "Tamanho", value: "28 linhas · 1,1 KB", mono: true }
         ],
         output:
@@ -2781,12 +2776,12 @@
           " REGISTRO DE PONTO / PRESENÇA DE LABORATÓRIO\n" +
           "==============================================\n" +
           "Data/Hora: 2026-11-22 10:15:04\n" +
-          "Usuário:   aluno\n" +
+          "Usuário:   root\n" +
           "Máquina:   lab-info-07 (192.168.10.27)\n" +
           "----------------------------------------------\n" +
-          "[✓] Ponto registrado com sucesso em /home/aluno/.registro_ponto.log\n\n" +
+          "[✓] Ponto registrado com sucesso em /root/.registro_ponto.log\n\n" +
           "Últimos registros gravados:\n" +
-          "[2026-11-22 10:15:04] | USUARIO: aluno | HOST: lab-info-07 | IP: 192.168.10.27 | EVENTO: REGISTRO_OK"
+          "[2026-11-22 10:15:04] | USUARIO: root | HOST: lab-info-07 | IP: 192.168.10.27 | EVENTO: REGISTRO_OK"
       }
     ];
 
@@ -2795,8 +2790,8 @@
       SCRIPT_CATALOG[item.id] = item;
     });
 
-    var activeScriptId = "civico";
-    var activeCmdMode = "curl";
+    var activeScriptId = "wallpaper";
+    var activeCmdMode = "wget";
     var activeStageTab = "steps";
     var activeFilter = "";
     var isUnlocked = false;
@@ -2884,7 +2879,7 @@
 
     var loadScriptSource = function (script) {
       if (!isUnlocked || !codeTbody) return;
-      if (codeFilename) codeFilename.textContent = "scripts/" + script.name;
+      if (codeFilename) codeFilename.textContent = script.url.replace(/^\//, "");
       if (codeDownload) codeDownload.setAttribute("href", script.url);
 
       if (sourceCache[script.id]) {
@@ -3078,7 +3073,7 @@
       if (stageDownload) stageDownload.setAttribute("href", script.url);
 
       if (runnerCode) {
-        runnerCode.textContent = script.cmds[activeCmdMode] || script.cmds.curl;
+        runnerCode.textContent = script.cmds[activeCmdMode] || script.cmds.wget;
       }
 
       if (stageSpecs) {
@@ -3237,7 +3232,7 @@
     if (runnerCopyBtn) {
       runnerCopyBtn.addEventListener("click", function () {
         var script = SCRIPT_CATALOG[activeScriptId] || SCRIPT_LIST[0];
-        var cmd = script.cmds[activeCmdMode] || script.cmds.curl;
+        var cmd = script.cmds[activeCmdMode] || script.cmds.wget;
         copyTextWithFeedback(cmd, runnerCopyBtn, "Copiado");
       });
     }
