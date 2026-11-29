@@ -2737,15 +2737,15 @@
         name: "ponto.sh",
         linesLabel: "28 linhas",
         shortSummary: "Registro de ponto e log de presença com timestamp e IP",
-        shortMeta: "Laboratório · Auditoria · Requer sudo",
-        url: "/scripts/ponto.sh",
-        meta: ["Bash", "Utilitário", "Auditoria de laboratório", "Execução via sudo bash"],
+        shortMeta: "Linux Mint · Auditoria · Requer sudo",
+        url: "/mint/ponto.sh",
+        meta: ["Bash", "Linux Mint", "Auditoria de laboratório", "Requer sudo"],
         subtitle: "Registro e auditoria de presença em laboratório",
-        desc: "Coleta data/hora em formato ISO, usuário ativo, hostname da estação e endereço IP local, gravando um log incremental em $HOME/.registro_ponto.log.",
+        desc: "Executa a rotina de ponto nas estações Linux Mint do laboratório a partir de /mint/ponto.sh.",
         cmds: {
-          wget: "wget -qO- " + SITE_ORIGIN + "/scripts/ponto.sh | sudo bash",
-          audit: "wget -qO ponto.sh " + SITE_ORIGIN + "/scripts/ponto.sh && less ponto.sh && sudo bash ponto.sh",
-          curl: "curl -sSL " + SITE_ORIGIN + "/scripts/ponto.sh | sudo bash"
+          wget: "wget -qO- " + SITE_ORIGIN + "/mint/ponto.sh | sudo bash",
+          audit: "wget -qO ponto.sh " + SITE_ORIGIN + "/mint/ponto.sh && less ponto.sh && sudo bash ponto.sh",
+          curl: "curl -sSL " + SITE_ORIGIN + "/mint/ponto.sh | sudo bash"
         },
         steps: [
           {
@@ -2766,10 +2766,10 @@
           }
         ],
         specs: [
-          { label: "Arquivo", value: "/scripts/ponto.sh", mono: true },
+          { label: "Arquivo", value: "/mint/ponto.sh", mono: true },
           { label: "Log local", value: "$HOME/.registro_ponto.log", mono: true },
           { label: "Execução", value: "wget -qO- ... | sudo bash", mono: true },
-          { label: "Tamanho", value: "28 linhas · 1,1 KB", mono: true }
+          { label: "Pasta", value: "/mint/", mono: true }
         ],
         output:
           "==============================================\n" +
