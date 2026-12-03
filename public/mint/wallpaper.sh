@@ -18,34 +18,32 @@ SERVICE_FILE="/etc/systemd/system/lucas-wallpaper.service"
 TIMER_FILE="/etc/systemd/system/lucas-wallpaper.timer"
 
 BASE_DIR="/var/local/lucas-wallpaper"
-IMG_DIR="/usr/local/share/backgrounds"
 LOG="/var/log/lucas-wallpaper.log"
 
-mkdir -p "$BASE_DIR" "$IMG_DIR"
+mkdir -p "$BASE_DIR"
 touch "$LOG"
 [ -f "$BASE_DIR/version.txt" ] || echo "0" > "$BASE_DIR/version.txt"
 
-# 1. Script que aplica o wallpaper na sessão gráfica do usuário (Cinnamon, MATE, XFCE)
+# 1. Script que força o recarregamento do wallpaper na sessão gráfica do usuário
 cat > "$AUTOSTART_SCRIPT" << 'EOF'
 #!/bin/bash
-CURRENT_IMG_REF="/var/local/lucas-wallpaper/current-image.txt"
-[ -f "$CURRENT_IMG_REF" ] || exit 0
-
-IMG_FILE=$(cat "$CURRENT_IMG_REF")
+IMG_FILE="/usr/share/backgrounds/linuxmint/default_background.jpg"
 [ -f "$IMG_FILE" ] || exit 0
 
 URI="file://$IMG_FILE"
 
-# Cinnamon (padrão Linux Mint)
+# Cinnamon (limpa e reaplica para furar o cache de memória)
 if command -v gsettings >/dev/null 2>&1; then
     if gsettings list-schemas 2>/dev/null | grep -q "^org\.cinnamon\.desktop\.background$"; then
-        gsettings set org.cinnamon.desktop.background picture-uri "$URI" 2>/dev/null || true
-        gsettings set org.cinnamon.desktop.background picture-options 'zoom' 2>/dev/null || true
+        gsettings set org.cinnamon.desktop.background picture-uri ''
+        gsettings set org.cinnamon.desktop.background picture-uri "$URI"
+        gsettings set org.cinnamon.desktop.background picture-options 'zoom'
     fi
     # MATE
     if gsettings list-schemas 2>/dev/null | grep -q "^org\.mate\.background$"; then
-        gsettings set org.mate.background picture-filename "$IMG_FILE" 2>/dev/null || true
-        gsettings set org.mate.background picture-options 'zoom' 2>/dev/null || true
+        gsettings set org.mate.background picture-filename ''
+        gsettings set org.mate.background picture-filename "$IMG_FILE"
+        gsettings set org.mate.background picture-options 'zoom'
     fi
 fi
 
@@ -58,7 +56,7 @@ fi
 EOF
 chmod 755 "$AUTOSTART_SCRIPT"
 
-# Garante aplicação automática no login para qualquer usuário (incluindo novas sessões)
+# Garante aplicação no login para qualquer usuário
 cat > "$AUTOSTART_DESKTOP" << 'EOF'
 [Desktop Entry]
 Type=Application
@@ -81,8 +79,7 @@ URL_IMAGEM="https://www.lucasleniar.com.br/mint/wallpaper.jpg"
 
 BASE_DIR="/var/local/lucas-wallpaper"
 VER_LOCAL="$BASE_DIR/version.txt"
-CURRENT_IMG_REF="$BASE_DIR/current-image.txt"
-IMG_DIR="/usr/local/share/backgrounds"
+IMG_DESTINO="/usr/share/backgrounds/linuxmint/default_background.jpg"
 LOG="/var/log/lucas-wallpaper.log"
 
 log() {
@@ -94,14 +91,13 @@ if [ "$EUID" -ne 0 ]; then
     exit 1
 fi
 
-mkdir -p "$BASE_DIR" "$IMG_DIR"
+mkdir -p "$BASE_DIR" "$(dirname "$IMG_DESTINO")"
 [ -f "$VER_LOCAL" ] || echo "0" > "$VER_LOCAL"
 
 TMP_VER=$(mktemp)
 TMP_IMG=$(mktemp)
 trap 'rm -f "$TMP_VER" "$TMP_IMG"' EXIT
 
-# Baixa version.txt (usa curl ou wget como fallback)
 if command -v curl >/dev/null 2>&1; then
     curl -fsSL --connect-timeout 15 --max-time 30 "$URL_VERSION" -o "$TMP_VER" || { log "Erro ao baixar version.txt"; exit 0; }
 else
@@ -132,29 +128,34 @@ if [ "$VER_REMOTA" -gt "$VER_ATUAL" ]; then
         exit 1
     fi
 
-    # Nome versionado evita cache do Cinnamon quando o caminho do arquivo não muda
-    IMG_DESTINO="$IMG_DIR/lucas-wallpaper-${VER_REMOTA}.jpg"
+    # Remove arquivo/link anterior e instala a nova imagem padrão
+    rm -f "$IMG_DESTINO"
     install -m 644 "$TMP_IMG" "$IMG_DESTINO"
-    find "$IMG_DIR" -maxdepth 1 -name "lucas-wallpaper-*.jpg" ! -name "lucas-wallpaper-${VER_REMOTA}.jpg" -delete
-    echo "$IMG_DESTINO" > "$CURRENT_IMG_REF"
-    chmod 644 "$CURRENT_IMG_REF"
 
-    # Aplica imediatamente para todos os usuários gráficos logados (UID >= 1000)
+    # Aplica imediatamente para todos os usuários gráficos logados (inclui guest-*)
     for uid_dir in /run/user/*; do
         [ -d "$uid_dir" ] || continue
         USER_UID=$(basename "$uid_dir")
         [[ "$USER_UID" =~ ^[0-9]+$ ]] || continue
-        [ "$USER_UID" -ge 1000 ] || continue
+        [ "$USER_UID" -eq 0 ] && continue
 
         USERNAME=$(id -nu "$USER_UID" 2>/dev/null || true)
         [ -n "$USERNAME" ] || continue
+        [[ "$USERNAME" =~ ^(lightdm|gdm|sddm)$ ]] && continue
+
+        USER_HOME=$(getent passwd "$USERNAME" | cut -d: -f6)
 
         if [ -S "$uid_dir/bus" ]; then
-            sudo -u "$USERNAME" \
+            if runuser -u "$USERNAME" -- env \
+                HOME="$USER_HOME" \
+                XDG_RUNTIME_DIR="$uid_dir" \
                 DBUS_SESSION_BUS_ADDRESS="unix:path=$uid_dir/bus" \
                 DISPLAY=":0" \
-                /usr/local/bin/lucas-wallpaper-apply-user.sh || true
-            log "Wallpaper aplicado para o usuário: $USERNAME (UID $USER_UID)"
+                /usr/local/bin/lucas-wallpaper-apply-user.sh >> "$LOG" 2>&1; then
+                log "Wallpaper aplicado para o usuário: $USERNAME (UID $USER_UID)"
+            else
+                log "Falha ao aplicar wallpaper para o usuário: $USERNAME (UID $USER_UID)"
+            fi
         fi
     done
 
